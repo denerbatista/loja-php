@@ -1,3 +1,4 @@
+version: "3"
 services:
   app:
     build: ./docker/php
@@ -33,7 +34,7 @@ services:
 
   composer:
     image: composer:2
-    working_dir: /var/www/html
+    working_dir: /var/www/html/app
     volumes:
       - ./:/var/www/html
     entrypoint: ["composer"]

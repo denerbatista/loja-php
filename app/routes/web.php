@@ -3,9 +3,14 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', [ProductController::class, 'index'])->name('products.index');
-Route::get('welcome', function () { return view('welcome');})->name('welcome');
+
+Route::prefix('login')->group(function () {
+    Route::get('/', [AuthController::class, 'login'])->name('auth.login');
+    Route::post('send', [AuthController::class, 'send'])->name('auth.send');
+});
 
 Route::prefix('cart')->group(function () {
     Route::get('/', [CartController::class, 'show'])->name('cart.show');
