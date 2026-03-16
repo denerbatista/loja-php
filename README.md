@@ -51,13 +51,13 @@ docker compose up -d --build
 
 ### 3️⃣ Instalar dependências e configurar Laravel
 ```bash
-docker compose run --rm composer install
-docker compose exec app php artisan key:generate
+docker-compose run --rm composer install
+docker-compose exec app php artisan key:generate
 ```
 
 ### 4️⃣ Criar banco e rodar migrations + seeders
 ```bash
-docker compose exec app php artisan migrate:fresh --seed
+docker-compose exec app php artisan migrate:fresh --seed
 ```
 
 ### 5️⃣ Acessar no navegador

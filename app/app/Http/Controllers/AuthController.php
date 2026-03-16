@@ -16,6 +16,5 @@ class AuthController extends Controller{
 
         //return view('auth.send');
         return back()->with('ok', 'usuário logado');
-
     }
 }
